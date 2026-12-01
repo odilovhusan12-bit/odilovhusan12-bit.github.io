@@ -1,0 +1,100 @@
+:root {
+  color-scheme: dark;
+  --bg: #080f1e;
+  --surface: #111e35;
+  --text: #f1f5f9;
+  --muted: #94a3b8;
+  --accent: #60a5fa;
+  --border: #253652;
+}
+:root[data-theme="light"] {
+  color-scheme: light;
+  --bg: #f8fafc;
+  --surface: #ffffff;
+  --text: #0f172a;
+  --muted: #475569;
+  --accent: #1d4ed8;
+  --border: #cbd5e1;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  font-family: "Segoe UI", Arial, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.7;
+}
+header {
+  border-bottom: 1px solid var(--border);
+  background: var(--surface);
+}
+nav, main, footer {
+  max-width: 1180px;
+  margin: auto;
+  padding: 24px;
+}
+nav, .nav-links, .actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 18px;
+}
+nav { justify-content: space-between; }
+a { color: var(--accent); text-decoration: none; }
+.logo { font-weight: 800; letter-spacing: 2px; }
+.hero { padding: 100px 0 80px; }
+h1 {
+  font-size: clamp(40px, 7vw, 76px);
+  line-height: 1.15;
+  margin: 20px 0;
+}
+h2 { font-size: clamp(24px, 4vw, 34px); }
+h3 { font-size: 23px; }
+p { color: var(--muted); }
+.eyebrow {
+  color: var(--accent);
+  font-size: 13px;
+  letter-spacing: 2px;
+  font-weight: 700;
+}
+section { padding: 35px 0; }
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+  gap: 20px;
+}
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  padding: 28px;
+}
+.button, button {
+  border: 1px solid var(--border);
+  background: #2563eb;
+  color: white;
+  border-radius: 10px;
+  padding: 12px 22px;
+  cursor: pointer;
+  font: inherit;
+}
+.secondary, button {
+  background: var(--surface);
+  color: var(--text);
+}
+a:focus-visible, button:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 4px;
+}
+footer {
+  border-top: 1px solid var(--border);
+  text-align: center;
+}
+@media (max-width: 600px) {
+  .hero { padding: 55px 0; }
+  nav, main { padding: 18px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
